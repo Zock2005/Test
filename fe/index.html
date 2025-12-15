@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<!-- 
+  Declaración del tipo de documento: HTML5
+  Es obligatoria para que los navegadores interpreten correctamente el código
+  Alternativas históricas: HTML 4.01, XHTML 1.0
+-->
+<html lang="es-PE">
+<!-- 
+  Atributo lang: Define el idioma principal del documento
+  "es-PE" = español de Perú (cumple con constraint de idioma)
+  Importante para:
+    1. Screen readers (pronunciación correcta)
+    2. SEO (indexación por país)
+    3. Corrección ortográfica del navegador
+-->
+<head>
+    <!-- 
+      Sección HEAD: Contiene metadatos, enlaces a recursos y configuración
+      No es visible directamente al usuario
+    -->
+    <meta charset="UTF-8">
+    <!-- 
+      charset: Define la codificación de caracteres
+      UTF-8 incluye todos los caracteres Unicode (español, chino, emojis, etc.)
+      Alternativas obsoletas: ISO-8859-1 (solo latín básico)
+    -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0">
+    <!-- 
+      Viewport: Configura cómo se muestra en dispositivos móviles
+      width=device-width: Ancho igual al ancho del dispositivo
+      initial-scale=1.0: Zoom inicial 100%
+      maximum-scale=5.0: Permite zoom hasta 500% (accesibilidad)
+      minimum-scale=1.0: Evita zoom menor a 100%
+      Esto es RESPONSIVE DESIGN TÉCNICO, no solo CSS
+    -->
+    
+    <meta name="author" content="U202321425">
+    <!-- 
+      Author: Identifica al creador del documento
+      En exámenes UPC: código de estudiante
+      Para producción: nombre de la empresa/desarrollador
+    -->
+    
+    <meta name="description" content="TributarioSAC - Plataforma digital para gestión tributaria...">
+    <!-- 
+      Description: Aparece en resultados de búsqueda (SEO)
+      Debe ser conciso (150-160 caracteres)
+      Incluye palabras clave principales
+    -->
+    
+    <meta name="keywords" content="tributario, impuestos, SUNAT, comprobantes digitales...">
+    <!-- 
+      Keywords: Palabras clave para motores de búsqueda
+      Hoy en día menos relevante para SEO, pero algunos crawlers lo usan
+      Bueno para búsquedas internas del sitio
+    -->
+    
+    <meta name="robots" content="index, follow">
+    <!-- 
+      Robots: Instrucciones para crawlers de motores de búsqueda
+      index: permite indexar la página
+      follow: sigue los enlaces de la página
+      Alternativas: noindex, nofollow
+    -->
+    
+    <!-- Google Fonts - EXTERNAL RESOURCES según constraints del examen -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- 
+      Fonts de Google: Solo Roboto e Inter permitidos (constraint del examen)
+      display=swap: usa fuente del sistema mientras carga (FOUT)
+      Alternativas: 
+        1. @font-face con archivos locales (mejor performance)
+        2. System fonts (más rápido, menos personalización)
+    -->
+    
+    <!-- Font Awesome - ICON LIBRARY -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css">
+    <!-- 
+      Font Awesome 6.1.1: última versión permitida
+      CDN: Content Delivery Network (más rápido que servidor propio)
+      Alternativas:
+        1. Material Icons (Google)
+        2. SVG sprites (más control, mejor performance)
+    -->
+    
+    <!-- Estilos propios - PROJECT STRUCTURE constraint -->
+    <link rel="stylesheet" href="assets/styles.css">
+    <!-- 
+      Ruta relativa: assets/styles.css
+      Organización de carpetas:
+        - index.html (raíz)
+        - assets/styles.css (estilos)
+        - assets/scripts/main.js (JavaScript)
+        - assets/images/ (imágenes)
+      Alternativa: CSS inline (no recomendado), CSS en <style>
+    -->
+    
+    <title>TributarioSAC - Plataforma de Gestión Tributaria</title>
+    <!-- 
+      Title: Aparece en pestañas del navegador y resultados de búsqueda
+      Debe tener máximo 60 caracteres
+      Estructura: Nombre - Descripción corta
+      SEO: Las primeras palabras tienen más peso
+    -->
+</head>
+
+<body>
+    <!-- 
+      BODY: Contenido visible de la página
+      Atributos comunes: class, id, data-*, aria-*
+      Estructura semántica:
+        Header > Nav > Main > Sections > Footer
+    -->
+    
+    <!-- Header y Navegación - SEMANTIC HTML -->
+    <header class="main-header" role="banner">
+    <!-- 
+      <header>: Elemento semántico HTML5
+      class="main-header": para estilos CSS
+      role="banner": ARIA landmark para screen readers
+        - Identifica el encabezado principal
+        - Equivalente a <header> en HTML5
+      Una página debe tener solo un role="banner"
+    -->
+    
+    <nav class="navbar" aria-label="Navegación principal">
+    <!-- 
+      <nav>: Sección de navegación
+      aria-label: Describe el propósito para screen readers
+        "Navegación principal" vs "Navegación secundaria"
+      Importante cuando hay múltiples <nav>
+    -->
+    
+    <div class="nav-container">
+    <!-- 
+      div: Contenedor sin significado semántico
+      Usado para agrupar elementos con CSS/JS
+      Alternativas semánticas: 
+        - <section> para contenido temático
+        - <article> para contenido independiente
+      Aquí se usa div porque es solo contenedor visual
+    -->
+    
+    <!-- Logo -->
+    <a href="#home" class="logo-link" aria-label="Ir al inicio">
+    <!-- 
+      href="#home": enlace interno a sección con id="home"
+      aria-label: sobreescribe el texto del enlace para screen readers
+      Importante cuando el enlace solo contiene un icono/imagen
+    -->
+    
+    <div class="logo">
+        <i class="fas fa-landmark" aria-hidden="true"></i>
+        <!-- 
+          <i>: Tradicionalmente "italic", ahora usado para íconos
+          class="fas": Font Awesome Solid
+          aria-hidden="true": Oculta el ícono de screen readers
+            (el significado lo da el texto adjunto)
+        -->
+        <span class="logo-text">Tributario<span class="logo-highlight">SAC</span></span>
+        <!-- 
+          <span>: Contenedor inline sin significado
+          class="logo-highlight": parte del logo con color diferente
+          No usar <b> o <strong> porque no es texto importante, solo estilo
+        -->
+    </div>
+    </a>
+
+    <!-- Menú Principal - ARIA MENU PATTERN -->
+    <ul class="nav-menu" role="menubar">
+    <!-- 
+      <ul>: Lista no ordenada (semánticamente correcto para menús)
+      role="menubar": ARIA pattern para menú horizontal
+      Estructura ARIA correcta: menubar > menuitem
+    -->
+    
+    <li role="none">
+    <!-- 
+      role="none": Remueve el rol semántico de <li>
+      Necesario porque el menú usa roles ARIA personalizados
+      Sin role="none", screen readers dirían "lista item"
+    -->
+        <a href="#home" class="nav-link" role="menuitem" aria-current="page">
+        <!-- 
+          role="menuitem": Item del menú ARIA
+          aria-current="page": Indica la página actual
+            Valores: page, step, location, date, time
+          href="#home": mismo que logo, navegación interna
+        -->
+            <i class="fas fa-home" aria-hidden="true"></i> Inicio
+            <!-- 
+              Ícono + Texto: Accesible para todos
+              Screen readers leen "Inicio", ignoran el ícono
+              Usuarios visuales ven ícono + texto
+            -->
+        </a>
+    </li>
+    <!-- Más items del menú... -->
+
+    <!-- Botón Buscar - SEARCH WIDGET -->
+    <div class="search-container">
+        <label for="search-input" class="visually-hidden">Buscar servicios</label>
+        <!-- 
+          <label for="search-input">: Asociación explícita
+          class="visually-hidden": Oculta visualmente, disponible para screen readers
+          Técnicas de ocultamiento:
+            1. display: none (NO, screen readers lo ignoran)
+            2. visibility: hidden (NO)
+            3. Clase .visually-hidden (SÍ, posición absoluta fuera de pantalla)
+        -->
+        <input 
+            type="search" 
+            id="search-input" 
+            placeholder="Buscar servicios..."
+            aria-label="Campo de búsqueda de servicios"
+        >
+        <!-- 
+          type="search": Input especializado para búsqueda
+            - Algunos navegadores añaden "x" para borrar
+            - Teclado móvil muestra "buscar"
+          id="search-input": Para asociación con <label>
+          placeholder: Texto de ejemplo, NO reemplaza a <label>
+          aria-label: Redundante pero seguro (screen readers)
+        -->
+        <button class="search-btn" aria-label="Ejecutar búsqueda">
+            <i class="fas fa-search" aria-hidden="true"></i>
+        </button>
+    </div>
+    </nav>
+    </header>
+
+    <!-- Hero Section - LANDING PAGE PATTERN -->
+    <section id="home" class="hero-section" aria-labelledby="hero-title">
+    <!-- 
+      <section>: Contenido temático independiente
+      id="home": Para navegación interna (#home)
+      aria-labelledby="hero-title": Asocia el título a la sección
+        Screen readers anuncian: "sección, título: [contenido de hero-title]"
+    -->
+    
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 id="hero-title" class="hero-title">
+                Tributario<span class="highlight">SAC</span>
+            </h1>
+            <!-- 
+              <h1>: Cabecera de nivel 1 (solo uno por página, SEO importante)
+              id="hero-title": Referenciado por aria-labelledby
+              span con clase: parte del título con color diferente
+            -->
+            
+            <p class="hero-subtitle">
+                Modernizando la gestión tributaria peruana
+            </p>
+            <!-- 
+              Subtítulo: No usar <h2> aquí porque no es nueva sección
+              Puramente decorativo, semánticamente es solo <p>
+            -->
+            
+            <p class="hero-description">
+                <em>"Productos de calidad y diseños exclusivos, superando siempre sus expectativas."</em>
+            </p>
+            <!-- 
+              <em>: Énfasis (screen readers cambian entonación)
+              Texto específico del examen (no lorem ipsum)
+              Debe estar relacionado con el negocio
+            -->
+            
+            <div class="hero-benefits">
+            <!-- 
+              Lista de beneficios: Podría ser <ul> pero son elementos decorativos
+              Decisiones semánticas:
+                1. Si es lista de características: <ul>
+                2. Si es contenido de marketing: <div>
+              Aquí se usa <div> porque son "selling points" visuales
+            -->
+                <div class="benefit-item">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    <span>Seguridad garantizada</span>
+                </div>
+                <!-- Más beneficios... -->
+            </div>
+
+            <!-- Badges App Store - EXTERNAL LINKS -->
+            <div class="app-badges">
+                <a href="#" aria-label="Descargar en App Store">
+                    <img src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-download-on-the-app-store.svg" 
+                         alt="Descargar en App Store" 
+                         class="badge">
+                </a>
+                <!-- 
+                  <img alt="...">: Texto alternativo OBLIGATORIO
+                  Describe la función, no la imagen: "Descargar en App Store"
+                  No: "Badge App Store rojo"
+                  Sí: "Descargar en App Store"
+                -->
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Sección de Servicios - E-COMMERCE PATTERN -->
+    <section id="services" class="services-section" aria-labelledby="services-title">
+    <!-- 
+      aria-labelledby: Relación explícita entre sección y título
+      Mejor que aria-label cuando el título está en el DOM
+    -->
+    
+    <div class="container">
+        <!-- 
+          .container: Patrón común en CSS frameworks
+          Ancho máximo centrado, padding lateral
+          Responsive: se adapta al viewport
+        -->
+        
+        <h2 id="services-title" class="section-title">Nuestros Servicios</h2>
+        <!-- 
+          <h2>: Jerarquía de cabeceras (h1 > h2 > h3...)
+          No saltar niveles (h1 > h3 es incorrecto)
+          Screen readers usan esto para navegación
+        -->
+        
+        <p class="section-subtitle">Soluciones digitales para cumplir con tus obligaciones fiscales</p>
+        
+        <!-- Servicio Principal - PRODUCT DETAIL COMPONENT -->
+        <div class="main-service">
+            <h3 class="service-title">Servicio de Inscripción Registral</h3>
+            <!-- <h3>: Subsección de <h2> -->
+            
+            <div class="service-card">
+                <!-- Grid de 2 columnas para desktop, 1 para mobile -->
+                <div class="service-info">
+                    <h4>Registro Personas Naturales</h4>
+                    <!-- <h4>: Subsección de <h3> -->
+                    
+                    <p>Es uno de los cuatro registros que administra la Superintendencia...</p>
+                    <!-- 
+                      Texto real (no lorem ipsum) - Constraint del examen
+                      Debe ser informativo y relevante
+                    -->
+                    
+                    <div class="service-meta">
+                        <!-- Quantity Selector - E-COMMERCE COMPONENT -->
+                        <div class="quantity-selector">
+                            <button class="qty-btn" aria-label="Reducir cantidad">-</button>
+                            <!-- 
+                              aria-label: Describe la acción del botón
+                              Importante cuando solo hay símbolo "+" o "-"
+                              Alternativa: title="Reducir cantidad" (menos accesible)
+                            -->
+                            <span class="qty-value">1</span>
+                            <!-- <span>: Texto que cambiará dinámicamente con JS -->
+                            <button class="qty-btn" aria-label="Aumentar cantidad">+</button>
+                        </div>
+                        
+                        <div class="service-price">$31</div>
+                        <!-- 
+                          Precio: Podría usar <data value="31">$31</data>
+                          Pero no hay necesidad semántica fuerte
+                        -->
+                    </div>
+
+                    <button class="btn-primary" aria-label="Iniciar trámite de registro">
+                        <i class="fas fa-play-circle" aria-hidden="true"></i> Iniciar Trámite
+                    </button>
+                    <!-- 
+                      Botón primario: Acción principal
+                      Ícono + texto: accesible
+                      aria-label: redundante pero buena práctica
+                    -->
+                </div>
+                
+                <div class="service-image">
+                    <img src="assets/images/service1.jpg" 
+                         alt="Ilustración del proceso de registro de personas naturales" 
+                         loading="lazy">
+                    <!-- 
+                      loading="lazy": Carga diferida (Lazy Loading)
+                      Solo carga cuando está cerca del viewport
+                      Mejora performance inicial
+                      No usar en imágenes del hero (above the fold)
+                    -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Servicios Recomendados - PRODUCT GRID COMPONENT -->
+        <div class="recommended-services">
+            <h3 class="section-subtitle">Servicios Recomendados</h3>
+            
+            <div class="services-grid">
+                <!-- Grid responsivo: auto-fit con mínimo 280px -->
+                <div class="service-item" role="article">
+                <!-- 
+                  role="article": Contenido independiente
+                  Apropiado para productos/servicios individuales
+                  Screen readers: "article" sugiere contenido autocontenido
+                -->
+                    <div class="service-icon">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <h4>Siguelo Plus</h4>
+                    <!-- Cada producto tiene su <h4> -->
+                    <p>Más servicios en un Clic</p>
+                    <button class="btn-secondary" aria-label="Conocer más sobre Siguelo Plus">
+                        Conoce Aquí
+                    </button>
+                </div>
+                <!-- Más servicios... -->
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Videos Section - EMBEDDED CONTENT -->
+    <section class="videos-section" aria-labelledby="videos-title">
+    <div class="container">
+        <h2 id="videos-title" class="section-title">Proyectos Realizados</h2>
+        
+        <div class="videos-grid">
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <!-- Aspect Ratio Container - RESPONSIVE VIDEO TECHNIQUE -->
+                    <!-- 
+                      Técnica: padding-bottom con porcentaje mantiene relación de aspecto
+                      56.25% = 9/16 = 16:9 (HD standard)
+                      Alternativas:
+                        1. aspect-ratio CSS (moderno, pero menos soporte)
+                        2. Width 100%, height auto (no mantiene contenedor)
+                    -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                        title="Video demostrativo de TributarioSAC - Modernización tributaria"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        loading="lazy"
+                        aria-label="Video demostrativo del sistema TributarioSAC"
+                    >
+                    <!-- 
+                      iframe: Incrusta contenido externo
+                      title: Describe el iframe para accesibilidad
+                      allow: Permisos de seguridad (sandbox)
+                      allowfullscreen: Permite pantalla completa
+                      loading="lazy": Carga diferida
+                      aria-label: Descripción redundante (screen readers)
+                    -->
+                    </iframe>
+                    <button class="play-btn" aria-label="Reproducir video">
+                        <i class="fas fa-play" aria-hidden="true"></i>
+                    </button>
+                    <!-- 
+                      Botón play overlay: UX pattern común
+                      Control personalizado sobre iframe de YouTube
+                      JS cambiará src para añadir autoplay
+                    -->
+                </div>
+                <h3>Modernización del Sistema Tributario</h3>
+            </div>
+            <!-- Más videos... -->
+        </div>
+    </div>
+    </section>
+
+    <!-- Login Section - FORM PATTERN -->
+    <section id="login-section" class="login-section" aria-labelledby="login-title">
+    <div class="container">
+        <div class="login-card">
+            <!-- Card component: contenedor con sombra y borde -->
+            <h2 id="login-title" class="section-title">Iniciar Sesión</h2>
+            
+            <form id="login-form" class="login-form" aria-label="Formulario de inicio de sesión">
+            <!-- 
+              <form>: Contenedor de controles de formulario
+              id="login-form": Para JavaScript y CSS
+              aria-label: Describe el formulario
+              NO usar <form> para solo diseño (semánticamente incorrecto)
+            -->
+            
+            <!-- Social Login - OAUTH PATTERN -->
+            <div class="social-login">
+                <p>Iniciar sesión con:</p>
+                <div class="social-buttons">
+                    <button type="button" class="social-btn facebook" aria-label="Iniciar sesión con Facebook">
+                    <!-- 
+                      type="button": No envía el formulario
+                      Social buttons normalmente abren ventanas OAuth
+                      aria-label: Describe la acción completa
+                    -->
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i> Facebook
+                    </button>
+                    <!-- Más botones sociales... -->
+                </div>
+            </div>
+
+            <div class="divider" aria-hidden="true">
+            <!-- 
+              Divisor visual: aria-hidden="true"
+              Es decorativo, no debe ser anunciado por screen readers
+            -->
+                <span>o ingresa con tu correo</span>
+            </div>
+
+            <!-- Campos del formulario - FORM CONTROLS -->
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <i class="fas fa-user" aria-hidden="true"></i> Nombres completos
+                </label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username"
+                    placeholder="Ingresa tus nombres"
+                    required
+                    aria-required="true"
+                    aria-describedby="username-help"
+                >
+                <!-- 
+                  Atributos importantes:
+                  - id: para asociación con <label>
+                  - name: para backend (PHP, Node.js)
+                  - required: validación HTML5 nativa
+                  - aria-required="true": redundante pero accesible
+                  - aria-describedby: conecta con texto de ayuda
+                -->
+                <small id="username-help" class="form-help">Ingresa tu nombre completo registrado</small>
+                <!-- 
+                  <small>: Texto secundario (semántico en formularios)
+                  id="username-help": referenciado por aria-describedby
+                -->
+            </div>
+
+            <!-- Password Field con toggle - SECURITY PATTERN -->
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Clave
+                </label>
+                <!-- Container para input + botón toggle -->
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password"
+                    placeholder="Ingresa tu clave"
+                    required
+                    aria-required="true"
+                    minlength="6"
+                >
+                <!-- 
+                  type="password": Oculta caracteres con ••••
+                  minlength="6": Validación HTML5
+                  No usar maxlength generalmente en contraseñas
+                -->
+                <button type="button" class="toggle-password" aria-label="Mostrar/ocultar clave">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                </button>
+                <!-- 
+                  type="button": No envía formulario
+                  JS cambiará type="password" a type="text"
+                  aria-label dinámico: JS cambiará entre "Mostrar"/"Ocultar"
+                -->
+            </div>
+
+            <button type="submit" class="btn-login" aria-label="Ingresar al sistema">
+                <i class="fas fa-sign-in-alt" aria-hidden="true"></i> Ingresar
+            </button>
+            <!-- 
+              type="submit": Envía el formulario
+              Dispara evento submit del <form>
+            -->
+
+            <div class="form-links">
+                <a href="#" aria-label="Recuperar clave">¿Olvidaste tu clave?</a>
+                <!-- 
+                  Enlaces de ayuda: común en formularios login
+                  href="#": placeholder, en producción sería página real
+                -->
+                <a href="#" aria-label="Crear nueva cuenta">Crear nueva cuenta</a>
+            </div>
+            </form>
+        </div>
+    </div>
+    </section>
+
+    <!-- Footer - SITE WIDE PATTERN -->
+    <footer class="main-footer" role="contentinfo">
+    <!-- 
+      <footer>: Elemento semántico HTML5
+      role="contentinfo": ARIA landmark para información del sitio
+      Contiene: copyright, enlaces legales, contacto
+    -->
+    
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Grid de 4 columnas en desktop, 1 en mobile -->
+            
+            <!-- Sección de suscripción - NEWSLETTER PATTERN -->
+            <div class="footer-section">
+                <h3 class="footer-title">Suscríbete a nuestro boletín</h3>
+                <!-- 
+                  <h3> en footer: Jerarquía independiente del contenido principal
+                  No sigue secuencia h1-h2-h3 del main
+                -->
+                <p class="footer-text">Recibe las últimas novedades tributarias</p>
+                <form class="subscribe-form" aria-label="Formulario de suscripción">
+                    <!-- 
+                      Formulario separado: no confundir con login form
+                      aria-label único para screen readers
+                    -->
+                    <label for="email" class="visually-hidden">Correo electrónico</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="Ingresa tu correo electrónico"
+                        required
+                        aria-required="true"
+                    >
+                    <button type="submit" class="btn-subscribe" aria-label="Suscribirse">
+                        Subscribe now
+                    </button>
+                </form>
+            </div>
+
+            <!-- Enlaces rápidos - SITEMAP PATTERN -->
+            <div class="footer-section">
+                <h3 class="footer-title">Apelín</h3>
+                <!-- 
+                  "Apelín": Nombre de sección (del PDF del examen)
+                  Podría ser "Enlaces rápidos" en producción
+                -->
+                <ul class="footer-links">
+                    <!-- 
+                      <ul>: Correcto para listas de enlaces
+                      Screen readers: "lista de 4 items"
+                      Navegación por teclado: Tab entre enlaces
+                    -->
+                    <li><a href="#" aria-label="Preguntas frecuentes">FAQ</a></li>
+                    <!-- 
+                      aria-label: Expande siglas "FAQ" a "Preguntas frecuentes"
+                      Mejor experiencia para screen readers
+                    -->
+                    <!-- Más enlaces... -->
+                </ul>
+            </div>
+
+            <!-- Otros enlaces - LEGAL PATTERN -->
+            <div class="footer-section">
+                <h3 class="footer-title">Otros</h3>
+                <ul class="footer-links">
+                    <li><a href="#" aria-label="Política de privacidad">Política de Privacidad</a></li>
+                    <!-- 
+                      Enlaces legales: obligatorios en sitios reales
+                      href="#": placeholder para examen
+                    -->
+                    <!-- Más enlaces legales... -->
+                </ul>
+            </div>
+
+            <!-- Redes Sociales - SOCIAL MEDIA PATTERN -->
+            <div class="footer-section">
+                <h3 class="footer-title">Síguenos</h3>
+                <div class="social-icons">
+                    <!-- 
+                      div en lugar de ul: iconos no son lista navegable
+                      Decisiones semánticas:
+                        1. Si son enlaces importantes: <ul>
+                        2. Si son complementarios: <div>
+                    -->
+                    <a href="#" class="social-icon" aria-label="Facebook de TributarioSAC">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <!-- 
+                      aria-label: Describe el destino del enlace
+                      No solo "Facebook" sino "Facebook de TributarioSAC"
+                    -->
+                    <!-- Más redes sociales... -->
+                </div>
+                
+                <div class="footer-badges">
+                    <img src="https://www.pngitem.com/pimgs/m/514-5140455_google-play-png-google-play-black-logo-transparent.png" 
+                         alt="Disponible en Google Play" 
+                         loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- Derechos reservados - COPYRIGHT PATTERN -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 TributarioSAC. Todos los derechos reservados.</p>
+            <!-- 
+              &copy;: Entidad HTML para símbolo de copyright
+              Mejor que (c) o © directamente
+            -->
+            <p>Lima, Perú</p>
+            <!-- Información de ubicación: buen SEO local -->
+        </div>
+    </div>
+    </footer>
+
+    <!-- Scripts - PERFORMANCE PATTERN -->
+    <script src="assets/scripts/main.js" defer></script>
+    <!-- 
+      defer: Ejecuta el script después de parsear HTML
+      No bloquea renderizado de la página
+      Alternativas:
+        1. async: descarga en paralelo, ejecuta cuando esté listo
+        2. Sin atributo: bloquea renderizado (malo para performance)
+      
+      Ubicación: al final de <body> para:
+        1. HTML se carga primero (mejor percepción de velocidad)
+        2. DOM está listo para manipulación
+    -->
+</body>
+</html>

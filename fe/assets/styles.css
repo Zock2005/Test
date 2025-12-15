@@ -1,0 +1,793 @@
+/* 
+  ARCHIVO: styles.css
+  ORDEN TÍPICO DE CSS (Buenas prácticas):
+  1. Variables (Custom Properties)
+  2. Reset / Normalize
+  3. Elementos base (html, body, typography)
+  4. Utilidades (helpers, containers)
+  5. Layout (header, footer, grid systems)
+  6. Componentes (buttons, cards, forms)
+  7. Secciones específicas (hero, services, etc.)
+  8. Media Queries (responsive)
+  9. Animaciones
+  10. Accesibilidad (high contrast, reduced motion)
+*/
+
+/* ========== 1. VARIABLES CSS (CSS Custom Properties) ========== */
+:root {
+    /*
+      :root = elemento raíz (html)
+      Variables disponibles en todo el documento
+      Convención: --prefix-description
+      
+      COLORS según constraints del examen (PDF):
+      Referencia: https://colorpalettes.net/color-palette-3942/
+    */
+    --primary-bg: #4F3F84;      /* Fondo bordes título y pie */
+    --secondary-bg: #FF662A;    /* Fondo menú y formulario */
+    --body-bg: #FFA22A;         /* Fondo del cuerpo */
+    --text-color: #82AC26;      /* Párrafos, título y subtítulos */
+    --white: #FFFFFF;           /* Blanco puro (contraste) */
+    --gray-light: #F5F5F5;      /* Gris claro (fondos secundarios) */
+    --gray-dark: #333333;       /* Gris oscuro (texto) */
+    
+    /* 
+      DESIGN SYSTEM TOKENS:
+      Variables para consistencia visual
+    */
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* 
+      box-shadow valores:
+      0 = offset X (horizontal)
+      4px = offset Y (vertical)
+      12px = blur radius
+      rgba(0,0,0,0.1) = color con transparencia
+    */
+    --transition: all 0.3s ease;
+    /*
+      Transición estándar para hover, focus
+      0.3s = tiempo óptimo para interacción
+      ease = curva de aceleración (inicio lento, rápido, fin lento)
+    */
+}
+
+/* 
+  USO DE VARIABLES:
+  background-color: var(--primary-bg);
+  Ventajas:
+    1. Cambios globales fáciles
+    2. Nombres semánticos (no #4F3F84)
+    3. Tema oscuro fácil: @media (prefers-color-scheme: dark)
+*/
+
+/* ========== 2. RESET Y ESTILOS BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* 
+      Reset básico (no usar * en producción grande)
+      Alternativas:
+        1. Normalize.css (preserva defaults útiles)
+        2. Reset de Meyer (más agresivo)
+        3. Modern CSS Reset (nuevo)
+      
+      box-sizing: border-box;
+      width incluye padding y border (no content-box)
+      Más predecible para layouts
+    */
+}
+
+html {
+    scroll-behavior: smooth;
+    /*
+      Desplazamiento suave al hacer scroll (JS o anclas)
+      Solo para navegadores modernos
+      Se desactiva en @prefers-reduced-motion
+    */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* 
+      Inter para párrafos (constraint del examen)
+      sans-serif fallback si Inter no carga
+    */
+    line-height: 1.6;
+    /* 
+      Altura de línea: 1.6 = 160% del tamaño de fuente
+      Mejor legibilidad que line-height: normal
+      Accesibilidad: mínimo 1.5 para WCAG
+    */
+    color: var(--text-color);           /* Color del examen */
+    background-color: var(--body-bg);   /* Color del examen */
+    min-height: 100vh;
+    /* 
+      vh = viewport height
+      min-height: 100vh = al menos alto completo de ventana
+      Evita footer flotante en contenido corto
+    */
+    display: flex;
+    flex-direction: column;
+    /* 
+      Flexbox para layout sticky footer
+      Main content crece (flex: 1), footer abajo
+    */
+}
+
+/* ========== 3. TIPOGRAFÍA (TYPOGRAPHY SYSTEM) ========== */
+h1, h2, h3, h4 {
+    font-family: 'Roboto', sans-serif;  /* Títulos (constraint) */
+    font-weight: 700;                   /* Bold para jerarquía */
+    margin-bottom: 1rem;                /* Espacio debajo */
+    /* 
+      Sistema de espaciado vertical (margin-bottom)
+      Consistente: todos los elementos usan rem
+      rem = relativo al font-size del html (no hereda)
+    */
+}
+
+/* CLAMP PARA TIPOGRAFÍA FLUIDA (Responsive) */
+h1 { 
+    font-size: clamp(2rem, 5vw, 3.5rem); 
+    /* 
+      clamp(min, preferred, max)
+      2rem = mínimo (32px si html=16px)
+      5vw = valor dinámico (5% del viewport width)
+      3.5rem = máximo (56px)
+      
+      Ventajas sobre media queries:
+        1. Fluido, no saltos abruptos
+        2. Menos código CSS
+        3. Más natural
+    */
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--gray-dark);
+    /* 
+      Texto en gris oscuro, no --text-color verde
+      Mejor contraste para lectura larga
+      --text-color verde se usa para acentos
+    */
+}
+
+/* ========== 4. UTILIDADES (UTILITY CLASSES) ========== */
+.container {
+    width: 100%;
+    max-width: 1200px;      /* Ancho máximo fijo */
+    margin: 0 auto;         /* Centrado horizontal */
+    padding: 0 1.5rem;      /* Padding lateral (responsive) */
+    /* 
+      Patrón común en Bootstrap, Tailwind, etc.
+      Contiene contenido dentro de márgenes
+      Responsive: padding se adapta en móviles
+    */
+}
+
+.visually-hidden {
+    /* 
+      Clase para ocultar contenido visualmente
+      PERO disponible para screen readers
+      Técnica accesible (no display: none)
+    */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;           /* Mueve fuera del viewport */
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0); /* Corta el contenido */
+    border: 0;
+    /* 
+      clip está deprecado, usar clip-path en moderno
+      Pero sigue funcionando y es compatible
+    */
+}
+
+/* ========== 5. HEADER Y NAVEGACIÓN ========== */
+.main-header {
+    background-color: var(--primary-bg);
+    position: sticky;           /* Se queda fijo al hacer scroll */
+    top: 0;                     /* Pegado al tope */
+    z-index: 1000;              /* Sobre otros elementos */
+    box-shadow: var(--shadow);  /* Separación visual */
+    /*
+      z-index valores:
+      1000 = alto suficiente para estar sobre contenido
+      Evitar z-index altos innecesarios (causa problemas)
+    */
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between; /* Logo izquierda, navegación derecha */
+    align-items: center;            /* Centrado vertical */
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* 
+      Flexbox para layout horizontal
+      Alternativa: Grid con template columns
+      Flexbox es más simple para este caso
+    */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;        /* Espacio entre ícono y texto */
+    /* 
+      gap (flexbox gap): Moderno, mejor que margin
+      Soporte: todos navegadores modernos
+    */
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;   /* Elimina bullets de <ul> */
+    gap: 2rem;          /* Espacio entre items */
+    /*
+      gap vs margin: gap es más limpio
+      list-style: none necesario porque es menú, no lista
+    */
+}
+
+.nav-link {
+    color: var(--white);
+    text-decoration: none;      /* Sin subrayado */
+    padding: 0.5rem 1rem;
+    border-radius: 4px;         /* Esquinas redondeadas */
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* 
+      Estados de enlace (link, visited, hover, active)
+      Solo definimos base y hover (buena práctica)
+    */
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    outline: 2px solid var(--white);
+    /* 
+      outline: visible en navegación por teclado (Tab)
+      Mejor que outline: none (accesibilidad)
+      background-color con rgba: transparencia
+    */
+}
+
+/* ========== 6. HERO SECTION ========== */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-bg) 0%, #6B5B95 100%);
+    /* 
+      Gradiente lineal (no solo color plano)
+      135deg = dirección del gradiente
+      0% y 100% = puntos de parada (color stops)
+      #6B5B95 = variación más clara de --primary-bg
+    */
+    color: var(--white);
+    padding: 4rem 1rem;         /* Vertical | Horizontal */
+    text-align: center;
+}
+
+.hero-benefits {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;            /* Envuelve en móviles */
+    /* 
+      flex-wrap: wrap permite responsive
+      En móvil: columna, en desktop: fila
+    */
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);  /* Transparencia */
+    padding: 1rem;
+    border-radius: 8px;
+    backdrop-filter: blur(10px);           /* Efecto vidrio */
+    /* 
+      backdrop-filter: efecto visual moderno
+      No soportado en todos navegadores (degradación elegante)
+      Alternativa: background-color sólido
+    */
+}
+
+/* ========== 7. SECCIÓN DE SERVICIOS ========== */
+.services-section {
+    padding: 4rem 1rem;
+    background-color: var(--white);  /* Contraste con body */
+}
+
+.service-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* 2 columnas iguales */
+    gap: 2rem;                        /* Espacio entre columnas */
+    background: var(--gray-light);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--primary-bg);
+    /* 
+      Grid vs Flexbox para layout de 2 columnas:
+      Grid: más control sobre columnas/filas
+      Flexbox: más flexible para contenido variable
+      Aquí Grid es apropiado porque son 2 columnas fijas
+    */
+}
+
+/* QUANTITY SELECTOR - Componente reutilizable */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;           /* Tamaño táctil mínimo 32px */
+    background: var(--secondary-bg);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    /* 
+      cursor: pointer indica elemento clickeable
+      Importante para botones (no solo enlaces)
+    */
+}
+
+/* BUTTON SYSTEM - Diseño consistente de botones */
+.btn-primary {
+    background: var(--secondary-bg);
+    color: white;
+    padding: 0.75rem 1.5rem;    /* Vertical | Horizontal */
+    border: none;
+    border-radius: 4px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;       /* Para centrar ícono y texto */
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: #e6551a;        /* Color más oscuro (hover state) */
+    transform: translateY(-2px); /* Efecto elevación */
+    /* 
+      transform: mejor performance que position/box-shadow
+      No causa reflow del layout
+    */
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* 
+      auto-fit: crea tantas columnas como quepan
+      minmax(280px, 1fr): mínimo 280px, máximo 1fr (iguales)
+      Responsive automático sin media queries
+    */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.service-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid var(--text-color);
+    /* 
+      Borde sutil con color de marca
+      Mejor que solo box-shadow para jerarquía
+    */
+}
+
+.service-item:hover {
+    transform: translateY(-5px);          /* Elevación al hover */
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada */
+}
+
+/* ========== 8. VIDEOS SECTION ========== */
+.videos-section {
+    padding: 4rem 1rem;
+    background: var(--gray-light);  /* Fondo alternado */
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    /* 
+      9/16 = 0.5625 = 56.25%
+      Mantiene proporción 16:9 para videos HD
+      Técnica responsive para embeds
+    */
+    height: 0;              /* Contenedor colapsado */
+    overflow: hidden;       /* Esconde iframe que sobresale */
+    border-radius: 8px;
+    border: 2px solid var(--primary-bg);
+}
+
+.video-container iframe {
+    position: absolute;     /* Posiciona dentro del contenedor */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;           /* Elimina borde por defecto iframe */
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* Centrado perfecto */
+    background: rgba(255, 102, 42, 0.9); /* Con transparencia */
+    color: white;
+    border: none;
+    width: 64px;
+    height: 64px;                      /* Tamaño táctil */
+    border-radius: 50%;                /* Círculo perfecto */
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* ========== 9. LOGIN SECTION ========== */
+.login-section {
+    padding: 4rem 1rem;
+    background: var(--secondary-bg);  /* Color del examen */
+}
+
+.login-card {
+    max-width: 500px;                 /* Ancho máximo para formularios */
+    margin: 0 auto;                   /* Centrado */
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--primary-bg);
+    /* 
+      Card pattern: contenedor elevado
+      border + box-shadow = profundidad
+    */
+}
+
+.social-buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;                  /* Responsive para muchos botones */
+}
+
+.social-btn {
+    flex: 1;                          /* Ocupa espacio disponible */
+    min-width: 120px;                 /* Ancho mínimo para texto */
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    /* 
+      flex: 1 = grow:1 shrink:1 basis:0
+      Se reparten espacio equitativamente
+    */
+}
+
+/* Social button variants usando clases de color */
+.social-btn.facebook { background: #1877F2; color: white; }
+/* 
+  Colores oficiales de marcas:
+  Facebook: #1877F2
+  Google: #DB4437
+  Apple: #000000
+  Mantener consistencia con expectativas de usuario
+*/
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--gray-dark);
+}
+
+/* Líneas divisorias con pseudo-elementos */
+.divider::before,
+.divider::after {
+    content: '';                      /* Necesario para pseudo-elementos */
+    flex: 1;                          /* Ocupa espacio disponible */
+    border-bottom: 1px solid var(--gray-dark);
+}
+
+/* FORM CONTROLS - Sistema de formularios */
+.form-group {
+    margin-bottom: 1.5rem;           /* Espacio entre campos */
+    /* 
+      margin-bottom vs gap: gap solo en flex/grid containers
+      margin funciona en display: block
+    */
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+    width: 100%;                     /* Ocupa todo el ancho disponible */
+    padding: 0.75rem 1rem;          /* Espacio interno cómodo */
+    border: 2px solid var(--text-color);
+    border-radius: 4px;
+    font-family: 'Inter', sans-serif; /* Consistencia tipográfica */
+    font-size: 1rem;                 /* Tamaño base (no heredar) */
+    transition: var(--transition);
+}
+
+input:focus {
+    outline: none;                   /* Elimina outline por defecto */
+    border-color: var(--primary-bg); /* Cambia color de borde */
+    box-shadow: 0 0 0 3px rgba(79, 63, 132, 0.1); /* Efecto glow */
+    /* 
+      box-shadow para focus visible
+      Mejor que outline para diseño personalizado
+      Pero asegurar contraste suficiente (WCAG)
+    */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);  /* Centrado vertical */
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-bg);
+    /* 
+      Posicionamiento absoluto dentro de .form-group
+      .form-group debe tener position: relative
+      (no mostrado aquí, asumido en HTML)
+    */
+}
+
+/* ========== 10. FOOTER ========== */
+.main-footer {
+    background: var(--primary-bg);
+    color: var(--white);
+    padding: 3rem 1rem 1rem;        /* Top | Horizontal | Bottom */
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* 
+      Grid responsivo automático
+      250px mínimo, máximo 1fr (se expanden)
+      auto-fit crea columnas según espacio
+    */
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-links {
+    list-style: none;               /* Elimina bullets */
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8); /* Texto con transparencia */
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--secondary-bg);     /* Color de acento al hover */
+    padding-left: 0.5rem;           /* Efecto deslizante */
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;                   /* Tamaño táctil mínimo */
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+    border-radius: 50%;             /* Círculos perfectos */
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-icon:hover {
+    background: var(--secondary-bg);
+    transform: translateY(-3px);    /* Efecto flotante */
+}
+
+.footer-badges img {
+    height: 40px;
+    filter: grayscale(100%) brightness(150%);
+    /* 
+      filter: para ajustar imágenes a tema oscuro
+      grayscale: quita color
+      brightness: aclara para contraste
+    */
+}
+
+/* ========== 11. MEDIA QUERIES (RESPONSIVE) ========== */
+/* 
+  ESTRATEGIA: Mobile First
+  Estilos base para móviles
+  Media queries para pantallas más grandes
+*/
+
+@media (max-width: 768px) {
+    /* 
+      Breakpoint típico: tablet a móvil
+      768px = iPad vertical
+    */
+    .nav-container {
+        flex-direction: column;     /* Logo arriba, menú abajo */
+        gap: 1rem;                  /* Espacio entre elementos */
+    }
+    
+    .nav-menu {
+        flex-direction: column;     /* Menú vertical */
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .service-card {
+        grid-template-columns: 1fr; /* 1 columna en móvil */
+    }
+    
+    .hero-benefits {
+        flex-direction: column;     /* Beneficios en columna */
+        align-items: center;
+    }
+    
+    .subscribe-form {
+        flex-direction: column;     /* Input sobre botón */
+    }
+    
+    .form-links {
+        flex-direction: column;     /* Enlaces en columna */
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .social-buttons {
+        flex-direction: column;     /* Botones sociales en columna */
+    }
+    
+    .social-btn {
+        width: 100%;                /* Ancho completo */
+    }
+}
+
+@media (max-width: 480px) {
+    /* 
+      Breakpoint móviles pequeños
+      480px = iPhone antiguos
+    */
+    .app-badges {
+        flex-direction: column;     /* Badges en columna */
+        align-items: center;
+    }
+    
+    .badge {
+        height: 50px;               /* Tamaño reducido */
+    }
+    
+    .videos-grid {
+        grid-template-columns: 1fr; /* 1 video por fila */
+    }
+}
+
+/* ========== 12. ANIMACIONES ========== */
+@keyframes fadeIn {
+    /* 
+      Definición de animación
+      from/to o 0%/100%
+    */
+    from {
+        opacity: 0;                 /* Invisible */
+        transform: translateY(20px); /* Desplazado hacia abajo */
+    }
+    to {
+        opacity: 1;                 /* Visible */
+        transform: translateY(0);   /* Posición normal */
+    }
+}
+
+/* Aplicar animación a secciones */
+.hero-section,
+.services-section,
+.videos-section,
+.login-section {
+    animation: fadeIn 0.8s ease-out;
+    /* 
+      0.8s = duración óptima (no muy lenta)
+      ease-out = acelera rápido, desacelera al final
+    */
+}
+
+/* ========== 13. ACCESIBILIDAD (ADVANCED) ========== */
+/* Focus styles mejorados para navegación por teclado */
+:focus-visible {
+    outline: 3px solid var(--secondary-bg);
+    outline-offset: 2px;            /* Espacio entre elemento y outline */
+    /* 
+      :focus-visible (moderno) vs :focus
+      Solo muestra outline cuando es necesario (teclado)
+      No muestra outline en clic de ratón (mejor UX)
+    */
+}
+
+/* High contrast mode - SYSTEM PREFERENCES */
+@media (prefers-contrast: high) {
+    :root {
+        /* 
+          Sobrescribe colores para alto contraste
+          Preferencias del sistema operativo
+          Usado por personas con baja visión
+        */
+        --text-color: #000000;
+        --primary-bg: #000000;
+        --secondary-bg: #FF0000;
+        --body-bg: #FFFFFF;
+    }
+}
+
+/* Reduced motion - SYSTEM PREFERENCES */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        /* 
+          Reduce o elimina animaciones
+          Para usuarios sensibles al movimiento
+          (epilepsia, vértigo, migrañas)
+        */
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    html {
+        scroll-behavior: auto;      /* Desplazamiento instantáneo */
+    }
+}
+
+/* 
+  BUENAS PRÁCTICAS APLICADAS:
+  1. Mobile First
+  2. Variables CSS para consistencia
+  3. Unidades relativas (rem, %, vw)
+  4. Flexbox/Grid para layout
+  5. Transiciones para interacción
+  6. Media queries progresivas
+  7. Accesibilidad integrada
+  8. Performance (transform vs position)
+  9. Especificidad baja (evitar !important)
+  10. Comentarios descriptivos
+*/
